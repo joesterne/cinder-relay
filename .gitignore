@@ -3,5 +3,6 @@
 /save-states/
 /build/*
 !/build/Cinder Relay.gbc
+!/build/Cinder Relay.gb
 *.ram
 *.sav

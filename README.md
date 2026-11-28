@@ -1,8 +1,10 @@
 # Cinder Relay
 
-A creature-catching wasteland RPG for Game Boy Color and ModRetro Chromatic, made with GB Studio. Hearth Well has run dry. You and your Coiljack follow the old water line through the Switchyard and Glass Marsh to win two keeper trials and get the pumps running again.
+A creature-catching wasteland RPG for Game Boy, Game Boy Color and ModRetro Chromatic, made with GB Studio. Hearth Well has run dry. You and your Coiljack follow the old water line through the Switchyard and Glass Marsh to win two keeper trials and get the pumps running again.
 
-**[Download the playable ROM](https://github.com/joesterne/cinder-relay/raw/refs/heads/main/build/Cinder%20Relay.gbc)** and open it in a Game Boy Color emulator.
+**[Download the playable ROM](https://github.com/joesterne/cinder-relay/raw/refs/heads/main/build/Cinder%20Relay.gb)** and open it in a Game Boy or Game Boy Color emulator.
+
+The current ROM supports monochrome and color hardware. See the [compatibility report](docs/monochrome-compatibility.md) for changes and verification. The earlier Color Only build remains available as [Cinder Relay.gbc](build/Cinder%20Relay.gbc).
 
 ## Controls
 
@@ -52,6 +54,6 @@ Your player earns 4 XP for an ordinary wild victory, 5 for a new ordinary captur
 
 ## Edit and build
 
-Clone or download this repository, then open [project.gbsproj](project.gbsproj) in GB Studio. The game was built with GB Studio 4.3.2. Use the editor’s **Run** control to play your changes or export a Game Boy Color ROM.
+Clone or download this repository, then open [project.gbsproj](project.gbsproj) in GB Studio. The game was built with GB Studio 4.3.2. Use the editor’s **Run** control to play your changes or export a ROM with the project's mixed monochrome/color setting.
 
 The [project directory](project/) contains scenes, scripts, palettes, and variables. [Assets](assets/) contains the artwork and fonts. The compiled cartridge is in [build](build/).
