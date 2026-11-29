@@ -6,7 +6,9 @@ The project now uses GB Studio's mixed color mode. The official GB Studio 4.3.2 
 
 ROM: [Cinder Relay.gb](../build/Cinder%20Relay.gb)
 
-SHA-256: `f4188b915e807db69856dca9b57873f82208bca1618b42739c5f6980722aeeb0`
+Published ROM SHA-256: `a7c04b3decd2b6509df036429f18ac4b9b2cb17e69ef0a4de4f0ae802fb21e3b`
+
+The published ROM was rebuilt November 28, 2026, from commit `af78337d59dacb17198b5e226f425011e7d7ff10`. The official compiler exited 0 with no asset diagnostics; cartridge header, logo and global checksum validation passed. Source checks passed for all 54 backgrounds and 56 menus. This rebuild has not been separately playtested. Local build evidence is retained in `artifacts/build-check-2026-11-28/`.
 
 ## Repairs
 
@@ -19,6 +21,8 @@ SHA-256: `f4188b915e807db69856dca9b57873f82208bca1618b42739c5f6980722aeeb0`
 Variable-width font margins follow [GB Studio's font format](https://github.com/chrismaltby/gb-studio-docs/blob/main/docs/settings.md). The 52-tile limit and wrapping behavior were verified in the installed engine's `ui.h` and `ui.c`.
 
 ## Verification and limits
+
+The detailed compiled-payload and runtime observations below apply to the original compatibility ROM, SHA-256 `f4188b915e807db69856dca9b57873f82208bca1618b42739c5f6980722aeeb0`. They are retained as historical evidence; the November 28 rebuild is identified above.
 
 - Native analysis covered 54 backgrounds, four sprites and 53 scenes, with no failing asset/scene checks.
 - Independently decoded the final ROM: all 53 compiled background tile payloads exactly match their source PNG patterns, each within 192 tiles. The unused workshop image was checked at source level.
