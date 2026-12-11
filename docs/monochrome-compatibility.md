@@ -6,7 +6,21 @@ The project now uses GB Studio's mixed color mode. The official GB Studio 4.3.2 
 
 ROM: [Cinder Relay.gb](../build/Cinder%20Relay.gb)
 
-Published ROM SHA-256: `a7c04b3decd2b6509df036429f18ac4b9b2cb17e69ef0a4de4f0ae802fb21e3b`
+Current ROM SHA-256: `fb31740d4af92863c401f74cf76cd7cc5f1fe9c02369545cd030a9f3f3789a01`
+
+## December 11 update
+
+The current ROM includes autosave at eight safe location menus and the December 6 background reductions. Thirty-five backgrounds previously at 192 unique tiles now use 182 each; all 54 backgrounds are at or below 189. The reduction tool supports a custom tile limit and retaining existing wrist scenery during reduction.
+
+The official autosave ROM build succeeded with no asset diagnostics. The 512 KiB ROM has color flag `0x80`, a valid Nintendo logo and header checksum, and 32 KiB battery-backed cartridge RAM. Automated checkpoint checks cover all eight save locations and their safe load destinations. In the browser export, a new expedition reached the Switchyard without manual saving; restarting the game and selecting Continue restored the Switchyard menu.
+
+The exact current ROM was written to Chromatic Player 01 with vendor-reported success on December 11. Physical boot and save retention across a power cycle are still awaiting on-device confirmation. Headless emulator testing was blocked by an existing recording lease; it was not removed. This update does not establish a complete playthrough.
+
+Run `python3 tools/test-autosave.py` for checkpoint checks. Autosave and the existing manual save share slot 0; see the README for save timing.
+
+## Historical November build
+
+November 28 ROM SHA-256: `a7c04b3decd2b6509df036429f18ac4b9b2cb17e69ef0a4de4f0ae802fb21e3b`
 
 The published ROM was rebuilt November 28, 2026, from commit `af78337d59dacb17198b5e226f425011e7d7ff10`. The official compiler exited 0 with no asset diagnostics; cartridge header, logo and global checksum validation passed. Source checks passed for all 54 backgrounds and 56 menus. This rebuild has not been separately playtested. Local build evidence is retained in `artifacts/build-check-2026-11-28/`.
 

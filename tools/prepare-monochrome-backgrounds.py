@@ -28,8 +28,8 @@ def indexed(rgb):
 
 def keep_tile(name, x, y, tile):
     if name.startswith("wrist_"):
-        # Exact wrist/hand, repeated ground/fade, sun and dark skyline edges.
-        return y >= 56 or (104 <= x < 136 and y < 32) or bool(np.any(tile == 3))
+        # Exact wrist/hand, repeated ground/fade and sun.
+        return y >= 56 or (104 <= x < 136 and y < 32)
     if y < 24 or y >= 128:
         return True  # Scene headers and footer instructions.
     if name.startswith("map_"):
@@ -37,14 +37,14 @@ def keep_tile(name, x, y, tile):
         return bool(np.any(tile == 3))
     if 88 <= x < 144 and 24 <= y < 72:
         return True  # Sun and relay-tower silhouettes.
-    if name in {"bramble", "moth"} and 32 <= x < 128 and 32 <= y < 112:
+    if name in {"bramble", "moth", "jack"} and 24 <= x < 136 and 32 <= y < 112:
         return True
     if name == "hearth" and x >= 120 and 80 <= y < 96:
         return True  # B MAP prompt embedded in the scene.
     return False
 
 
-def optimize(path, output):
+def optimize(path, output, limit=LIMIT, simplify_wrist=True):
     image = Image.open(path).convert("RGB")
     original_rgb = np.array(image)
     rgb = original_rgb.copy()
@@ -56,7 +56,7 @@ def optimize(path, output):
             for x in range(0, image.width, 8)
         }
     )
-    if path.stem.startswith("wrist_"):
+    if simplify_wrist and path.stem.startswith("wrist_"):
         # Replace randomly varied dirt with a shared ground tile. Retain the
         # original fade using one repeated native dither tile per 8-pixel row.
         # Keep camera geometry and the terminal face unchanged.
@@ -103,10 +103,10 @@ def optimize(path, output):
             if keep_tile(path.stem, x, y, tile):
                 protected.add(i)
     n = len(unique)
-    if len(protected) > LIMIT:
+    if len(protected) > limit:
         raise ValueError(f"{path.name}: protected tiles exceed budget")
     representative = np.arange(n)
-    if n > LIMIT:
+    if n > limit:
         flat = np.array(unique).reshape(n, 64).astype(np.float64)
         # Penalize silhouette and high-contrast changes more than gray texture.
         diff = flat[:, None, :] - flat[None, :, :]
@@ -119,7 +119,7 @@ def optimize(path, output):
         alive = np.ones(n, dtype=bool)
         fixed = np.zeros(n, dtype=bool)
         fixed[list(protected)] = True
-        for _ in range(n - LIMIT):
+        for _ in range(n - limit):
             delta = costs - np.diag(costs)[:, None]
             delta[~alive | fixed, :] = np.inf
             delta[:, ~alive] = np.inf
@@ -138,7 +138,7 @@ def optimize(path, output):
             )
     final_pixels = indexed(result)
     final_tiles = {final_pixels[y : y + 8, x : x + 8].tobytes() for x, y, _ in coords}
-    assert len(final_tiles) <= LIMIT
+    assert len(final_tiles) <= limit
     changed = np.any(result != original_rgb, axis=2)
     dest = output / path.name
     if changed.any():
@@ -163,11 +163,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--limit", type=int, choices=range(1, 193), default=LIMIT)
+    parser.add_argument("--preserve-wrist-scenery", action="store_true")
     args = parser.parse_args()
     assert args.source.resolve() != args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=False)
     paths = sorted(args.source.glob("*.png"))
-    report = [optimize(path, args.output) for path in paths]
+    report = [
+        optimize(path, args.output, args.limit, not args.preserve_wrist_scenery)
+        for path in paths
+    ]
     (args.output / "tile-report.json").write_text(json.dumps(report, indent=2) + "\n")
     # Native-scale comparisons, six pairs per sheet. Enlarging is nearest-neighbor.
     changed = [r for r in report if r["changedPixels"]]

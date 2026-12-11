@@ -76,6 +76,35 @@
       "children": {
         "true": [
           {
+            "id": "1ac0ddd2-7b48-40e0-8707-7e1ac5fe953c",
+            "command": "EVENT_SAVE_DATA",
+            "args": {
+              "saveSlot": 0
+            },
+            "children": {
+              "true": [],
+              "load": [
+                {
+                  "id": "0d035c76-0581-4bcf-8ed0-42c694284e78",
+                  "command": "EVENT_SWITCH_SCENE",
+                  "args": {
+                    "sceneId": "6c35d04c-e1e4-52fe-aa6f-4070a40c5e72",
+                    "x": {
+                      "type": "number",
+                      "value": 0
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 0
+                    },
+                    "direction": "down",
+                    "fadeSpeed": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
             "command": "EVENT_MENU",
             "args": {
               "variable": "0",

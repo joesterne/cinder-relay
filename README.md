@@ -14,7 +14,9 @@ The current ROM supports monochrome and color hardware. See the [compatibility r
 | Confirm or advance dialogue | A | Z |
 | Open or close the wrist map from a location menu | B | X |
 
-To save, return to **Hearth Well → Logbook → Save expedition**. Choose **Continue** at the title screen to resume.
+Progress saves automatically when you reach or return to a main location menu: Hearth Well, Switchyard, Kiln Post, Glass Marsh, Salt Spire, the Kennel, the Workbench, or the Arcade. Completed actions are saved when their dialogue finishes and you return to one of these menus. Autosave does not run during battles, travel animations, or wrist-map transitions.
+
+Choose **Continue** at the title screen to resume at your last saved location. Autosave and **Hearth Well → Logbook → Save expedition** share one save slot; starting a new expedition replaces that slot when you reach Hearth Well. Manual saves still return you to Hearth Well. Wait until the location menu is visible before powering off.
 
 ## Your first expedition
 

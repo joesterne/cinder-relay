@@ -69,6 +69,35 @@
       "children": {
         "true": [
           {
+            "id": "81c27bd4-c3f7-4a42-9391-79016159fe44",
+            "command": "EVENT_SAVE_DATA",
+            "args": {
+              "saveSlot": 0
+            },
+            "children": {
+              "true": [],
+              "load": [
+                {
+                  "id": "032ca466-76a4-4f60-8fae-dd2bd4a4cdbe",
+                  "command": "EVENT_SWITCH_SCENE",
+                  "args": {
+                    "sceneId": "1056dc0c-77d5-50cd-bf5e-27fbdeab1416",
+                    "x": {
+                      "type": "number",
+                      "value": 0
+                    },
+                    "y": {
+                      "type": "number",
+                      "value": 0
+                    },
+                    "direction": "down",
+                    "fadeSpeed": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
             "command": "EVENT_MENU",
             "args": {
               "variable": "0",
